@@ -63,7 +63,7 @@ export default function ContactPage() {
               </button>
 
               <a
-                href="tel:+14156367424"
+                href="tel:+19045208921"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3.5 font-semibold text-white backdrop-blur transition hover:bg-white/15"
               >
                 <Phone className="h-5 w-5" />
@@ -79,7 +79,7 @@ export default function ContactPage() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* Phone */}
           <a
-            href="tel:+14156367424"
+            href="tel:+19044208921"
             className="group rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl"
           >
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
@@ -91,7 +91,7 @@ export default function ContactPage() {
             </p>
 
             <h2 className="mt-2 text-xl font-bold text-slate-900">
-              +1 (415) 636-7424
+              +1 (904)420-8921 
             </h2>
 
             <p className="mt-3 text-sm leading-6 text-slate-500">

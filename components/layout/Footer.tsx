@@ -111,10 +111,10 @@ export default function Footer() {
 
               <li>
                 <a
-                  href="tel:+14156367424"
+                  href="tel:+19044208921"
                   className="transition hover:text-orange-400"
                 >
-                  +1 (415) 636-7424
+                  +1 (904)420-8921
                 </a>
               </li>
 
@@ -152,7 +152,7 @@ export default function Footer() {
               href="mailto:support@validxpress.com"
               className="mt-4 block text-sm text-slate-400 transition hover:text-orange-400"
             >
-              support@validxpress.com
+              support@validxpress.net
             </a>
           </div>
 

@@ -5,10 +5,7 @@ import { revalidatePath } from "next/cache";
 
 import { updateShipment } from "@/services/shipment/updateShipment";
 
-export async function updateShipmentAction(
-  id: string,
-  data: unknown
-) {
+export async function updateShipmentAction(id: string, data: unknown) {
   const result = await updateShipment(id, data);
 
   if (!result.success) {
@@ -19,6 +16,7 @@ export async function updateShipmentAction(
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/shipments");
   revalidatePath(`/dashboard/shipments/${id}`);
+  revalidatePath(`/dashboard/shipments/${id}/edit`);
 
   redirect(`/dashboard/shipments/${id}`);
 }
