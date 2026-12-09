@@ -17,7 +17,7 @@ export default function TawkChat() {
             var s0 = document.getElementsByTagName("script")[0];
 
             s1.async = true;
-            s1.src = "https://embed.tawk.to/6abaaae14c69e23447f4d503/1k3kin0mq";
+            s1.src = "https://embed.tawk.to/6b19333e76959243c0b2860f/1k9d70cj9";
             s1.charset = "UTF-8";
             s1.setAttribute("crossorigin", "*");
 
