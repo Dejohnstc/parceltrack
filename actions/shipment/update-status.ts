@@ -3,7 +3,7 @@
 import { ShipmentStatus } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 
-import { updateShipment } from "@/services/shipment/updateShipment";
+import { updateShipmentStatus } from "@/services/shipment/updateShipmentStatus";
 
 export async function updateShipmentStatusAction(
   shipmentId: string,
@@ -11,17 +11,11 @@ export async function updateShipmentStatusAction(
   location: string,
   description: string
 ) {
-  
-
- 
-
-  const result = await updateShipment(shipmentId, {
+  const result = await updateShipmentStatus(shipmentId, {
     status,
     currentLocation: location,
     description,
   });
-
- 
 
   if (!result.success) {
     return result;
@@ -31,7 +25,5 @@ export async function updateShipmentStatusAction(
   revalidatePath("/dashboard/shipments");
   revalidatePath(`/dashboard/shipments/${shipmentId}`);
 
-  return {
-    success: true,
-  };
+  return result;
 }

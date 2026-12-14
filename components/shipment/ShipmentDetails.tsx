@@ -22,12 +22,15 @@ export default function ShipmentDetails({
     return <ShipmentInfo shipment={shipment} />;
   }
 
+  const updateCardKey = `${shipment.id}-${shipment.status}-${shipment.currentLocation}`;
+
   return (
     <>
       {/* Mobile Update Card */}
 
       <div className="mb-6 lg:hidden">
         <UpdateStatusCard
+          key={updateCardKey}
           shipmentId={shipment.id}
           currentStatus={shipment.status}
           currentLocation={shipment.currentLocation}
@@ -44,6 +47,7 @@ export default function ShipmentDetails({
         <div className="order-1 hidden lg:block">
           <div className="sticky top-6">
             <UpdateStatusCard
+              key={updateCardKey}
               shipmentId={shipment.id}
               currentStatus={shipment.status}
               currentLocation={shipment.currentLocation}

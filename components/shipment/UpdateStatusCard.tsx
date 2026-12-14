@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { ShipmentStatus } from "@prisma/client";
 import { toast } from "sonner";
 
@@ -15,16 +16,6 @@ interface UpdateStatusCardProps {
   currentLocation: string;
 }
 
-export default function UpdateStatusCard({
-  shipmentId,
-  currentStatus,
-  currentLocation,
-}: UpdateStatusCardProps) {
-  const [status, setStatus] = useState(currentStatus);
-  const [location, setLocation] = useState(currentLocation);
-  const [description, setDescription] = useState("");
-
-  const [isPending, startTransition] = useTransition();
 const statusDescriptions: Record<ShipmentStatus, string> = {
   PENDING: "Shipment has been created and is awaiting processing.",
   CREATED: "Shipment has been successfully created.",
@@ -40,30 +31,51 @@ const statusDescriptions: Record<ShipmentStatus, string> = {
   RETURNED: "Shipment is being returned to the sender.",
 };
 
+export default function UpdateStatusCard({
+  shipmentId,
+  currentStatus,
+  currentLocation,
+}: UpdateStatusCardProps) {
+  const router = useRouter();
+
+  const [status, setStatus] = useState(currentStatus);
+  const [location, setLocation] = useState(currentLocation);
+  const [description, setDescription] = useState("");
+
+  const [isPending, startTransition] = useTransition();
+
+  // Synchronize local state with updated server props
+
+
   function handleUpdate() {
     startTransition(async () => {
-     const result = await updateShipmentStatusAction(
-  shipmentId,
-  status,
-  location,
-  description.trim() ||
-    `Shipment status updated to ${status.replaceAll("_", " ")}.`
-);
+      const result = await updateShipmentStatusAction(
+        shipmentId,
+        status,
+        location,
+        description.trim() ||
+          statusDescriptions[status]
+      );
 
-   if (!result.success) {
-  const message =
-    "errors" in result &&
-    result.errors?.fieldErrors?.description?.[0]
-      ? result.errors.fieldErrors.description[0]
-      : "message" in result
-      ? result.message
-      : "Failed to update shipment.";
+      if (!result.success) {
+        const message =
+          "errors" in result &&
+          result.errors?.fieldErrors?.description?.[0]
+            ? result.errors.fieldErrors.description[0]
+            : "message" in result
+              ? result.message
+              : "Failed to update shipment.";
 
-  toast.error(message);
-  return;
-}
+        toast.error(message);
+        return;
+      }
 
       toast.success("Shipment updated successfully.");
+
+      setDescription("");
+
+      // Refresh server-rendered shipment information
+      router.refresh();
     });
   }
 
@@ -82,20 +94,17 @@ const statusDescriptions: Record<ShipmentStatus, string> = {
           className="w-full rounded-md border px-3 py-2"
           value={status}
           onChange={(e) => {
-  const newStatus = e.target.value as ShipmentStatus;
+            const newStatus = e.target.value as ShipmentStatus;
 
-  setStatus(newStatus);
+            setStatus(newStatus);
 
-  if (!description.trim()) {
-    setDescription(statusDescriptions[newStatus]);
-  }
-}}
+            if (!description.trim()) {
+              setDescription(statusDescriptions[newStatus]);
+            }
+          }}
         >
           {Object.values(ShipmentStatus).map((item) => (
-            <option
-              key={item}
-              value={item}
-            >
+            <option key={item} value={item}>
               {item.replaceAll("_", " ")}
             </option>
           ))}
@@ -109,14 +118,15 @@ const statusDescriptions: Record<ShipmentStatus, string> = {
       />
 
       <Input
-  placeholder="Tracking update..."
-  value={description}
-  onChange={(e) => setDescription(e.target.value)}
-/>
+        placeholder="Tracking update..."
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+      />
 
-<p className="text-xs text-slate-500">
-  This message will appear in the customer&apos;s tracking timeline and email.
-</p>
+      <p className="text-xs text-slate-500">
+        This message will appear in the customer&apos;s tracking
+        timeline and email.
+      </p>
 
       <Button
         onClick={handleUpdate}
